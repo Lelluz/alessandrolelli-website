@@ -12,6 +12,24 @@
       "company": "Memooria",
       "jobTitle": "Frontend Developer",
       "description": "",
+      "projects": [
+        {
+          "title": "Coosmo DAM",
+          "url": "https://www.haltadefinizione.com/coosmo/"
+        },
+        {
+          "title": "Coosmo UXP InDesign Plugin",
+          "url": "https://exchange.adobe.com/apps/cc/f48075c3/coosmo-plugin"
+        },
+        {
+          "title": "Haltadefinizione",
+          "url": "https://www.haltadefinizione.com/"
+        },
+        {
+          "title": "Flipbook Viewer Sfogliatore Alinari",
+          "url": "https://flipbook-viewer.memooria.org/?item=1d00fde8-d176-4d50-b174-636ece0d25c0"
+        }
+      ],
       "technologies": []
     },
     {

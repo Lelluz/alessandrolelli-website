@@ -42,6 +42,11 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogT
               <span class="date">{{ role.date }}</span>
             </div>
             <p v-if="role.description" class="detail">{{ role.description }}</p>
+            <ul v-if="role.projects?.length" aria-label="Projects" class="mt-3 space-y-1.5 text-sm font-medium leading-6 text-rose-200">
+              <li v-for="project in role.projects" :key="project.url">
+                <ExternalLink :href="project.url">{{ project.title }}</ExternalLink>
+              </li>
+            </ul>
             <ul v-if="role.technologies.length" aria-label="Technologies used" class="mt-3 flex flex-wrap gap-1.5">
               <li v-for="technology in role.technologies" :key="technology" class="rounded-full bg-rose-400/10 px-3 py-1 text-xs font-medium text-rose-200">
                 {{ technology }}

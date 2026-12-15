@@ -78,6 +78,13 @@
   ],
   "projects": [
     {
+      "id": 12,
+      "title": "VocalSheet",
+      "url": "https://github.com/Lelluz/VocalSheet",
+      "description": "I built a web app that lets singers put together setlists, rehearse in different keys and follow the lyrics on stage.",
+      "imageName": "vocalsheet.avif"
+    },
+    {
       "id": 11,
       "title": "YTShort2Long",
       "url": "https://github.com/Lelluz/YTShort2Long",

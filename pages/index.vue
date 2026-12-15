@@ -10,7 +10,7 @@
   <div class="relative w-full max-w-screen-xl grid grid-cols-1 lg:grid-cols-2 items-start gap-5 mx-auto px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
     <header class="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:py-24">
       <h1 class="text-4xl font-bold tracking-tight text-rose-200 sm:text-5xl">
-        <a href="/">{{ name }}</a>
+        <a href="./">{{ name }}</a>
       </h1>
       <h2 class="mt-3 text-lg font-medium tracking-tight text-rose-200 sm:text-xl">
         {{ jobTitle }}
@@ -172,7 +172,7 @@
           <a
             class="inline-flex items-center font-medium leading-tight text-rose-200 font-semibold text-rose-200 group"
             aria-label="View Full Résumé"
-            href="/resume_it.pdf"
+            href="./resume_it.pdf"
             target="_blank"
           >
             <span>
@@ -198,7 +198,7 @@
           <a
             class="inline-flex items-center font-medium leading-tight text-rose-200 font-semibold text-rose-200 group"
             aria-label="View Full Résumé"
-            href="/resume_en.pdf"
+            href="./resume_en.pdf"
             target="_blank"
           >
             <span>
@@ -303,8 +303,8 @@
             >Tailwind CSS</a
           >
           and deployed with
-          <a href="https://www.netlify.com/" class="font-medium text-rose-400 hover:text-rose-300 focus-visible:text-rose-300" target="_blank" rel="noreferrer"
-            >Netlify</a
+          <a href="https://pages.github.com/" class="font-medium text-rose-400 hover:text-rose-300 focus-visible:text-rose-300" target="_blank" rel="noreferrer"
+            >GitHub Pages</a
           >. All text is set in the
           <a href="https://rsms.me/inter/" class="font-medium text-rose-400 hover:text-rose-300 focus-visible:text-rose-300" target="_blank" rel="noreferrer"
             >Inter</a

@@ -1,4 +1,16 @@
-# Nuxt 3 Minimal Starter
+# Alessandro Lelli's portfolio
+
+## GitHub Pages
+
+Each push to `master` runs the [Pages workflow](.github/workflows/pages.yml).
+It runs `yarn generate` and deploys `.output/public`. Changes on `develop`
+go live when merged into `master`. To redeploy manually, open **Actions →
+Deploy Nuxt to GitHub Pages → Run workflow** and select `master`.
+
+In **Settings → Pages**, keep **Source** set to **GitHub Actions**.
+The workflow reads the site's base path from Pages. To enable Google Tag
+Manager, set the optional Actions variable `PUBLIC_GTM_CONTAINER_ID` before
+building. Its value is public in the generated site.
 
 Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 

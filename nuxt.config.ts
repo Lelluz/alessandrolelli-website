@@ -6,6 +6,7 @@ export default defineNuxtConfig({
         class: 'bg-stone-950 leading-relaxed text-slate-400 antialiased selection:bg-teal-300 selection:text-teal-900'
       }, */
       link: [
+        { rel: 'icon', href: './favicon.ico' },
         {
           rel: 'preconnect',
           href: 'https://rsms.me/',

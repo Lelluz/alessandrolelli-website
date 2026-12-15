@@ -11,7 +11,9 @@ export default defineNuxtConfig({
       meta: [{ name: 'theme-color', content: '#0b090d' }],
       link: [
         { rel: 'icon', href: './favicon.ico' },
+        { rel: 'icon', type: 'image/svg+xml', href: './favicon.svg' },
         { rel: 'apple-touch-icon', href: './apple-touch-icon.png' },
+        { rel: 'mask-icon', href: './safari-pinned-tab.svg', color: '#fb8196' },
       ],
       ...(gtmId &&
         /^GTM-[A-Z0-9]+$/.test(gtmId) && {

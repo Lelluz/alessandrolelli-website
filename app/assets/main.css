@@ -1,0 +1,252 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+    background: #0b090d;
+    color: #c4bdc6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: radial-gradient(ellipse at 18% 28%, #27151f80, transparent 48%) fixed;
+  }
+
+  ::selection {
+    color: #1c0b12;
+    background: var(--color-rose-200);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-rose-300);
+    outline-offset: 5px;
+    border-radius: 2px;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 9.5vw, 3.5rem);
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+    color: #ffe4e8;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.19em;
+    font-weight: 700;
+    color: var(--color-rose-300);
+  }
+
+  h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #fda4af40, #fda4af0c);
+  }
+
+  h3 {
+    text-wrap: balance;
+    color: #f9eff3;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+  }
+
+  section {
+    margin-bottom: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  footer {
+    color: #a199a5;
+  }
+
+  footer a {
+    color: var(--color-rose-200);
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: #0b090d;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.portfolio {
+  max-width: 53rem;
+  padding-block: 3rem;
+  gap: 3.25rem;
+}
+
+.landscape {
+  width: 100%;
+  height: 9rem;
+  margin-block: 0.5rem;
+  background: url('./alpine-dusk.svg') center center / contain no-repeat;
+}
+
+.timeline > li {
+  padding-left: 1.6rem;
+}
+
+.timeline > li:not(:last-child) {
+  padding-bottom: 2.25rem;
+}
+
+.timeline > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  left: 0.25rem;
+  height: 100%;
+  width: 1px;
+  background: #fda4af30;
+}
+
+.timeline > li::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: #1f121a;
+  border: 1px solid #ca8190;
+  border-radius: 50%;
+}
+
+.timeline > li:first-child::after {
+  background: var(--color-rose-300);
+  box-shadow:
+    0 0 0 5px #fda4af12,
+    0 0 15px #fda4af55;
+}
+
+.date {
+  color: #b7a5af;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  margin-top: 0.5rem;
+  text-wrap: pretty;
+}
+
+.project {
+  grid-template-columns: minmax(5rem, 28%) minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.project a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.project img {
+  transition: border-color 200ms;
+}
+
+.project:is(:hover, :focus-within) img {
+  border-color: #fda4af88;
+}
+
+@media (width < 38rem), (64rem <= width < 72rem) {
+  .date {
+    flex-basis: 100%;
+  }
+}
+
+@media (width >= 64rem) {
+  html {
+    scroll-padding-top: min(10vh, 6rem);
+  }
+
+  .portfolio {
+    max-width: 80rem;
+    grid-template-columns: 41% 51%;
+    gap: 8%;
+    padding-block: 0;
+  }
+
+  .profile,
+  main {
+    padding-block: min(10vh, 6rem);
+  }
+
+  .profile {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 4.2vw, 3.5rem);
+  }
+
+  .landscape {
+    flex: 1;
+    width: 112%;
+    max-height: 19rem;
+    margin: auto 0 auto -8%;
+    background-position: left center;
+  }
+}
+
+@media (width >= 64rem) and (height < 40rem) {
+  .profile {
+    position: static;
+    height: auto;
+  }
+
+  .landscape {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

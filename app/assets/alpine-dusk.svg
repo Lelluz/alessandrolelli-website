@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" fill="none">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#f98692" stop-opacity=".62"/>
+      <stop offset=".48" stop-color="#a84166" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#672443" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffddd0"/>
+      <stop offset="1" stop-color="#fe8191"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#72394f"/>
+      <stop offset="1" stop-color="#1b1321"/>
+    </linearGradient>
+    <linearGradient id="edges">
+      <stop/>
+      <stop offset=".18" stop-color="white"/>
+      <stop offset=".8" stop-color="white"/>
+      <stop offset="1"/>
+    </linearGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop offset=".68" stop-color="white"/>
+      <stop offset="1"/>
+    </linearGradient>
+    <mask id="sides"><rect width="560" height="260" fill="url(#edges)"/></mask>
+    <mask id="bottom"><rect width="560" height="260" fill="url(#base)"/></mask>
+  </defs>
+  <g mask="url(#sides)">
+    <g mask="url(#bottom)">
+      <ellipse cx="314" cy="145" rx="280" ry="144" fill="url(#sky)"/>
+      <g fill="#ffcbd8">
+        <circle cx="92" cy="84" r="1.2"/><circle cx="138" cy="33" r=".7"/>
+        <circle cx="203" cy="59" r=".85"/><circle cx="376" cy="25" r=".9"/>
+        <circle cx="263" cy="87" r="1"/><circle cx="490" cy="92" r=".8"/>
+        <circle cx="150" cy="95" r=".7"/><circle cx="412" cy="61" r="1.25"/>
+        <circle cx="298" cy="40" r=".8"/><circle cx="475" cy="51" r=".6"/>
+        <circle cx="57" cy="57" r=".6"/><circle cx="218" cy="19" r=".6"/>
+        <path d="m171 58 1 4 4 1-4 1-1 4-1-4-4-1 4-1zm177-11 .7 3.3 3.3.7-3.3.7-.7 3.3-.7-3.3-3.3-.7 3.3-.7z"/>
+      </g>
+      <circle cx="326" cy="118" r="35" fill="url(#sun)"/>
+      <path d="M265 126h52m24-10h63m-44-4h18m-170 30h80m67-10h16" stroke="#ffd1ce" stroke-opacity=".46"/>
+      <path fill="#814058" d="m0 153 85-24 23 9 23-8 9 3 35-20 45 32 41-14 12 3 18-6 7 3 10-1 19 10 15-6 15 1 22-12 22 3 44-16 115 41v109H0Z"/>
+      <path fill="url(#ridge)" d="m0 115 35 14 35 4 46-13 22 7 17-11 13-1 11-11 6 1 24-23 10 14 5 1 7 11 8 2 11 14 17 10 9 10 38 13 34-13 13-11 13-3 15-12 10-1 20-15 20 18 12 1 22 19 30 7 57-10v123H0Z"/>
+      <path fill="#e58a96" opacity=".8" d="m132 131 23-15 13-1 11-11 6 1 24-23-8 17-10 9 2 3-17 10 9-12-9 5-9 6-7-1zm77-49 10 14 5 1 7 11 8 2 11 14 17 10-23-10-10-10-4 2-11-14-1 5zm190 35 20-15-9 12-10 6-8 1-18 12-13 1 13-4 15-12z"/>
+      <path fill="#3c2239" d="m209 82-3 25-15 18-30 20 17-17 10-3 12-18zm10 25 12 18 16 6 16 17-32-14-4-8-10-5zm199-4 21 17 12 1 22 19-25-14-10-2-8-6-4 1z"/>
+      <path fill="#301c30" stroke="#98516d" stroke-width=".8" d="m-4 161 46-8 28 1 13-7 12 2 18-6 15-2 17 3 20-2 15 6 19 1 14 7 26 5 26-3 15 3 16-2 27-9 22-2 27-9 20 4 10-1 14 6 11-1 28 6 34-2 43-12 35-3v128H-4Z"/>
+      <path fill="#201525" d="m0 130 45 11 20 14 12 1 29 6 27 9 27-2 17 6 22 1 42 13 45-9 19-7 23-3 43-14 15 2 19-9 21 2 24-12 21-4 12-12 18-5 25-11 34-3v156H0Z"/>
+      <path fill="#130f19" d="m0 144 64 28 30 2 28 11 36 2 27 10 34 3 18 7 41-5 53-18 22 2 19-8 28 2 18-9 30-3 47-18 35-3 30-11v124H0Z"/>
+    </g>
+  </g>
+</svg>

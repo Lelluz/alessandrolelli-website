@@ -1,28 +1,41 @@
+import tailwindcss from '@tailwindcss/vite';
+
+const gtmId = process.env.PUBLIC_GTM_CONTAINER_ID?.trim();
+
 export default defineNuxtConfig({
+  compatibilityDate: '2026-07-01',
   devtools: { enabled: true },
   app: {
     head: {
-      /* bodyAttrs: {
-        class: 'bg-stone-950 leading-relaxed text-slate-400 antialiased selection:bg-teal-300 selection:text-teal-900'
-      }, */
+      htmlAttrs: { lang: 'en' },
+      meta: [{ name: 'theme-color', content: '#0b090d' }],
       link: [
         { rel: 'icon', href: './favicon.ico' },
-        {
-          rel: 'preconnect',
-          href: 'https://rsms.me/',
-        },
-        {
-          rel: 'stylesheet',
-          href: 'https://rsms.me/inter/inter.css',
-        },
+        { rel: 'apple-touch-icon', href: './apple-touch-icon.png' },
       ],
+      ...(gtmId &&
+        /^GTM-[A-Z0-9]+$/.test(gtmId) && {
+          script: [
+            {
+              innerHTML: `(function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = 'https://www.googletagmanager.com/gtm.js?id=${gtmId}';
+                document.head.appendChild(script);
+              })();`,
+            },
+          ],
+          noscript: [
+            {
+              innerHTML: `<iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}" height="0" width="0" hidden title="Google Tag Manager"></iframe>`,
+              tagPosition: 'bodyOpen',
+            },
+          ],
+        }),
     },
   },
-  css: ['@/assets/scss/main.scss'],
-  modules: ['@nuxtjs/tailwindcss'],
-  runtimeConfig: {
-    public: {
-      PUBLIC_GTM_CONTAINER_ID: process.env.PUBLIC_GTM_CONTAINER_ID,
-    },
-  },
+  css: ['~/assets/main.css'],
+  vite: { plugins: [tailwindcss()] },
 });

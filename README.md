@@ -1,75 +1,71 @@
-# Alessandro Lelli's portfolio
+<div align="center">
 
-## GitHub Pages
+# Alessandro Lelli
 
-Each push to `master` runs the [Pages workflow](.github/workflows/pages.yml).
-It runs `yarn generate` and deploys `.output/public`. Changes on `develop`
-go live when merged into `master`. To redeploy manually, open **Actions →
-Deploy Nuxt to GitHub Pages → Run workflow** and select `master`.
+Personal portfolio · Frontend development, work experience and selected projects
 
-In **Settings → Pages**, keep **Source** set to **GitHub Actions**.
-The workflow reads the site's base path from Pages. To enable Google Tag
-Manager, set the optional Actions variable `PUBLIC_GTM_CONTAINER_ID` before
-building. Its value is public in the generated site.
+[**Visit the portfolio ↗**](https://lelluz.github.io/alessandrolelli-website/) &nbsp; · &nbsp; [Résumé in English](public/resume_en.pdf) &nbsp; · &nbsp; [CV in italiano](public/resume_it.pdf)
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+[![GitHub Pages deployment](https://github.com/Lelluz/alessandrolelli-website/actions/workflows/pages.yml/badge.svg?branch=master)](https://github.com/Lelluz/alessandrolelli-website/actions/workflows/pages.yml)
+![Nuxt 4](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)
 
-## Setup
+[![Portfolio preview showing the profile, alpine illustration and work timeline](docs/portfolio.jpg)](https://lelluz.github.io/alessandrolelli-website/)
 
-Make sure to install the dependencies:
+</div>
 
-```bash
-# npm
-npm install
+A single-page portfolio built with Vue, Nuxt and TypeScript. It brings together my work in e-commerce, browser extensions and Photoshop plugins. Nuxt generates static HTML for GitHub Pages, so the content and links work even without JavaScript.
 
-# pnpm
-pnpm install
+## Run locally
 
-# yarn
-yarn install
-```
+Use **Node.js 24.15+** on the 24.x line and **Yarn Classic 1.22.22**.
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
+```sh
+git clone https://github.com/Lelluz/alessandrolelli-website.git
+cd alessandrolelli-website
+yarn install --frozen-lockfile
 yarn dev
 ```
 
-## Production
+Open [localhost:3000](http://localhost:3000). No environment variables are required.
 
-Build the application for production:
+| Command | Purpose |
+| --- | --- |
+| `yarn typecheck` | Check TypeScript and Vue templates |
+| `yarn generate` | Generate the static site in `.output/public/` |
+| `yarn build` | Build the Nuxt application for a Node server |
+| `yarn preview` | Preview the latest production build locally |
 
-```bash
-# npm
-npm run build
+## Update the portfolio
 
-# pnpm
-pnpm run build
+| To change | Edit |
+| --- | --- |
+| Bio, work history and projects | [`app/assets/data.json`](app/assets/data.json) |
+| Project thumbnails | Add an AVIF to [`public/images/`](public/images/) and set the matching `imageName` |
+| Résumés | Replace [`resume_en.pdf`](public/resume_en.pdf) or [`resume_it.pdf`](public/resume_it.pdf) |
+| Social profiles | [`SocialLinks.vue`](app/components/SocialLinks.vue) |
+| Layout and styles | [`app.vue`](app/app.vue) and [`main.css`](app/assets/main.css) |
 
-# yarn
-yarn build
-```
+## Deploy to GitHub Pages
 
-Locally preview production build:
+Set **Settings → Pages → Source** to **GitHub Actions**. Each push to `master` runs the [Pages workflow](.github/workflows/pages.yml). It installs the locked dependencies, checks types, reads the Pages base path and publishes `.output/public/`. Changes on `develop` go live once merged into `master`.
 
-```bash
-# npm
-npm run preview
+For a manual deployment, open [Deploy Nuxt to GitHub Pages](https://github.com/Lelluz/alessandrolelli-website/actions/workflows/pages.yml), select **Run workflow** and choose `master`.
 
-# pnpm
-pnpm run preview
+<details>
+<summary>Optional Google Tag Manager setup</summary>
 
-# yarn
-yarn preview
-```
+Set the repository Actions variable `PUBLIC_GTM_CONTAINER_ID` to a public container ID such as `GTM-XXXXXXX` before generating the site. For local testing, copy [`.env.example`](.env.example) to `.env` and set the same variable. Leave it empty to omit Tag Manager.
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+</details>
+
+<details>
+<summary>Maintaining the lockfile</summary>
+
+Two scoped Yarn resolutions keep `minimatch` and `tar` up to date in the build tools. Revisit them when upgrading `readdir-glob` or `@mapbox/node-pre-gyp`. The `tar` override is limited to Nuxt’s file tracer, which only looks up native binaries. The standalone `node-pre-gyp` packaging commands use an older archive API.
+
+</details>
+
+---
+
+Design inspired by [Brittany Chiang](https://brittanychiang.com/). [Inter](https://rsms.me/inter/) is served locally via [Fontsource](https://fontsource.org/).

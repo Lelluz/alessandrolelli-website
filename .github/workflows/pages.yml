@@ -26,6 +26,7 @@ jobs:
       - uses: actions/configure-pages@v6
         id: pages
       - run: yarn install --frozen-lockfile
+      - run: yarn typecheck
       - run: yarn generate
         env:
           NUXT_APP_BASE_URL: ${{ steps.pages.outputs.base_path }}/

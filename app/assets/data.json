@@ -78,6 +78,13 @@
   ],
   "projects": [
     {
+      "id": 11,
+      "title": "YTShort2Long",
+      "url": "https://github.com/Lelluz/YTShort2Long",
+      "description": "I built an Android app for reframing vertical videos in 16:9 and adding intros and outros. All editing happens on the device.",
+      "imageName": "ytshort2long.avif"
+    },
+    {
       "id": 1,
       "title": "UCI Cinemas Meridiana Alerts",
       "url": "https://github.com/Lelluz/uci-cinemas-meridiana-alerts",

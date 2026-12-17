@@ -76,4 +76,9 @@ a:is(:hover, :focus-visible, [aria-current])::after {
     font-size: clamp(0.75rem, 3.35vw, 0.9375rem);
   }
 }
+@media (width < 22rem) {
+  nav {
+    gap: 0.6rem;
+  }
+}
 </style>

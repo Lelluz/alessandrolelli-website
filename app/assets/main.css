@@ -51,15 +51,67 @@
     --body: #423b32;
     --muted: #685c4d;
     --line: #211b1642;
+    --scroll-thumb: color-mix(in srgb, var(--accent) 75%, var(--paper));
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --beat: 750ms;
     --bar: clamp(4.5rem, 7vw, 6.25rem);
+    --page-width: min(85%, 77rem);
     color-scheme: light;
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--bar) - 1px);
     background-color: var(--paper);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (pointer: fine) and (forced-colors: none) {
+    @supports not selector(::-webkit-scrollbar) {
+      html,
+      [popover] {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scroll-thumb) transparent;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    html::-webkit-scrollbar {
+      background: var(--paper);
+    }
+
+    /* Keep the drag target wider than the visible thumb. */
+    ::-webkit-scrollbar-thumb {
+      border: 4px solid transparent;
+      border-radius: 999px;
+      background: var(--scroll-thumb) padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover,
+    ::-webkit-scrollbar-thumb:active {
+      border-width: 3px;
+      background-color: var(--accent);
+    }
+
+    /* Leave room for the jukebox's rounded double border. */
+    [popover]::-webkit-scrollbar {
+      width: 20px;
+    }
+
+    [popover]::-webkit-scrollbar-track {
+      margin: 2rem 0 0.875rem;
+    }
+
+    [popover]::-webkit-scrollbar-thumb {
+      border-inline-width: 8px;
+    }
+
+    [popover]::-webkit-scrollbar-thumb:hover,
+    [popover]::-webkit-scrollbar-thumb:active {
+      border-inline-width: 7px;
+    }
   }
 
   body::after {
@@ -148,7 +200,7 @@
 }
 
 .page-width {
-  width: min(85%, 77rem);
+  width: var(--page-width);
   margin-inline: auto;
 }
 
@@ -448,8 +500,8 @@ footer a:hover {
 }
 
 @media (width < 65rem) {
-  .page-width {
-    width: 89%;
+  html {
+    --page-width: 89%;
   }
 
   h1 {

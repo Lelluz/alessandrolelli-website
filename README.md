@@ -43,10 +43,16 @@ Open [localhost:3000](http://localhost:3000). No environment variables are requi
 | Bio, work history and projects | [`app/assets/data.json`](app/assets/data.json) |
 | Project thumbnails | Add a WebP to [`public/images/`](public/images/) and set the matching `imageName` |
 | Illustration and animated details | [`JazzCat.vue`](app/components/JazzCat.vue) and [`jazz-cat.webp`](app/assets/jazz-cat.webp) |
-| Optional music | [`JazzPlayer.vue`](app/components/JazzPlayer.vue) plays [After Hours](public/after-hours.mp3), a 48-second original instrumental loop. The CSS variable `--beat` sets the animation tempo to 80 BPM. |
+| Jukebox | [`JazzPlayer.vue`](app/components/JazzPlayer.vue) controls the animated record and station selector. Edit the presets in [`useJukebox.ts`](app/composables/useJukebox.ts). |
 | Résumés | Replace [`resume_en.pdf`](public/resume_en.pdf) or [`resume_it.pdf`](public/resume_it.pdf) |
 | Social profiles | [`SocialLinks.vue`](app/components/SocialLinks.vue) |
 | Layout and styles | [`app.vue`](app/app.vue) and [`main.css`](app/assets/main.css) |
+
+## Listen to the jukebox
+
+Press **Play** to hear [After Hours](public/after-hours.mp3), a 48-second original instrumental loop. Open **Jukebox** to tune in to Radio Swiss Jazz or one of three Crooner Radio channels (Swing, Frank Sinatra and Dean Martin). Closing the panel keeps the music playing.
+
+The browser connects directly to a station only when you choose it. A single HTML audio element handles playback without an iframe. Stopping a live station disconnects the stream. If a station fails or takes over ten seconds to start, the player switches to After Hours and displays a short notice.
 
 ## Deploy to GitHub Pages
 

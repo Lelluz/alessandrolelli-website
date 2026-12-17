@@ -5,12 +5,21 @@ onMounted(() => {
   const enabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
   function move(event: PointerEvent) {
-    if (!enabled.matches || !light.value) return;
+    if (!light.value) return;
     light.value.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
   }
 
-  window.addEventListener('pointermove', move, { passive: true });
-  onBeforeUnmount(() => window.removeEventListener('pointermove', move));
+  function update() {
+    if (enabled.matches) window.addEventListener('pointermove', move, { passive: true });
+    else window.removeEventListener('pointermove', move);
+  }
+
+  update();
+  enabled.addEventListener('change', update);
+  onBeforeUnmount(() => {
+    enabled.removeEventListener('change', update);
+    window.removeEventListener('pointermove', move);
+  });
 });
 </script>
 

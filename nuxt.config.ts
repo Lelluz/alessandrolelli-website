@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      meta: [{ name: 'theme-color', content: '#0b090d' }],
+      meta: [{ name: 'theme-color', content: '#060507' }],
       link: [
         { rel: 'icon', href: './favicon.ico' },
         { rel: 'icon', type: 'image/svg+xml', href: './favicon.svg' },

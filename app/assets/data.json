@@ -89,84 +89,84 @@
       "title": "VocalSheet",
       "url": "https://github.com/Lelluz/VocalSheet",
       "description": "I built a web app that lets singers put together setlists, rehearse in different keys and follow the lyrics on stage.",
-      "imageName": "vocalsheet.avif"
+      "imageName": "vocalsheet.webp"
     },
     {
       "id": 11,
       "title": "YTShort2Long",
       "url": "https://github.com/Lelluz/YTShort2Long",
       "description": "I built an Android app for reframing vertical videos in 16:9 and adding intros and outros. All editing happens on the device.",
-      "imageName": "ytshort2long.avif"
+      "imageName": "ytshort2long.webp"
     },
     {
       "id": 1,
       "title": "UCI Cinemas Meridiana Alerts",
       "url": "https://github.com/Lelluz/uci-cinemas-meridiana-alerts",
       "description": "An AWS Lambda function that posts new film schedules for UCI Cinemas Meridiana in Bologna to a Telegram channel.",
-      "imageName": "uci-cinemas-meridiana-alerts.avif"
+      "imageName": "uci-cinemas-meridiana-alerts.webp"
     },
     {
       "id": 2,
       "title": "OFS APIs Chrome Extension",
       "url": "https://chromewebstore.google.com/detail/ofs-apis/becbgejehcfbgcgmjmpegigmilmnfelc",
       "description": "A Chrome extension that lets YNAP developers inspect responses from the api.yoox.biz APIs.",
-      "imageName": "ofs-api.avif"
+      "imageName": "ofs-api.webp"
     },
     {
       "id": 3,
       "title": "Digitalieuguali",
       "url": "https://web.archive.org/web/20230306234031/https://www.digitalieuguali.it/",
       "description": "I developed the website for Digitali e Uguali, a YOOX initiative in Italy.",
-      "imageName": "digitalieuguali.avif"
+      "imageName": "digitalieuguali.webp"
     },
     {
       "id": 4,
       "title": "yDevice Switcher Chrome Extension",
       "url": "https://github.com/Lelluz/yDevice-switcher-chrome-extension",
       "description": "A JavaScript extension I built for my team at YNAP to switch devices in Chrome.",
-      "imageName": "y-device-switcher.avif"
+      "imageName": "y-device-switcher.webp"
     },
     {
       "id": 5,
       "title": "EAGLEDROID Website",
       "url": "https://www.eagledroid.com",
       "description": "I built the website for the EAGLEDROID project.",
-      "imageName": "eagledroid.avif"
+      "imageName": "eagledroid.webp"
     },
     {
       "id": 6,
       "title": "Modisfill Chrome Extension",
       "url": "https://github.com/Lelluz/modisfill-chrome-extension",
       "description": "I used the Chrome extension APIs and JavaScript to automate WTC form filling for Modis and Adecco employees.",
-      "imageName": "modisfill.avif"
+      "imageName": "modisfill.webp"
     },
     {
       "id": 7,
       "title": "Astropanel v3 & v5 UX",
       "url": "https://astropanel.it/",
       "description": "I redesigned the interface for versions 3 and 5 of the Astropanel Photoshop plugin.",
-      "imageName": "astropanel.avif"
+      "imageName": "astropanel.webp"
     },
     {
       "id": 8,
       "title": "Cassamutuamipaaf Website (2018 version)",
       "url": "https://web.archive.org/web/20230306193745/http://www.cassamutuamipaaf.it/",
       "description": "I developed the 2018 version of the website with PHP and MySQL.",
-      "imageName": "cassamutuamipaaf.avif"
+      "imageName": "cassamutuamipaaf.webp"
     },
     {
       "id": 9,
       "title": "Orionh Plus UX",
       "url": "https://facebook.com/Milkywayhuntersteam/",
       "description": "A Photoshop plugin for editing night photography. I designed the interface in Illustrator and built it with HTML and CSS for Milkywayhunters.",
-      "imageName": "orionhplus.avif"
+      "imageName": "orionhplus.webp"
     },
     {
       "id": 10,
       "title": "ITambiente S.r.l Website",
       "url": "https://web.archive.org/web/20230306215932/http://www.itambiente.com/",
       "description": "I worked directly with the client to build a company website using HTML, CSS and Bootstrap 3.",
-      "imageName": "itambiente.avif"
+      "imageName": "itambiente.webp"
     }
   ]
 }

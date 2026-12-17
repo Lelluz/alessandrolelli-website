@@ -41,7 +41,8 @@ Open [localhost:3000](http://localhost:3000). No environment variables are requi
 | To change | Edit |
 | --- | --- |
 | Bio, work history and projects | [`app/assets/data.json`](app/assets/data.json) |
-| Project thumbnails | Add an AVIF to [`public/images/`](public/images/) and set the matching `imageName` |
+| Project thumbnails | Add a WebP to [`public/images/`](public/images/) and set the matching `imageName` |
+| Mountain scene and constellations | [`AlpineDusk.vue`](app/components/AlpineDusk.vue) and the `dolomites*` images in [`public/images/`](public/images/) |
 | Résumés | Replace [`resume_en.pdf`](public/resume_en.pdf) or [`resume_it.pdf`](public/resume_it.pdf) |
 | Social profiles | [`SocialLinks.vue`](app/components/SocialLinks.vue) |
 | Layout and styles | [`app.vue`](app/app.vue) and [`main.css`](app/assets/main.css) |

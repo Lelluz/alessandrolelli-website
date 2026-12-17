@@ -1,5 +1,5 @@
 <template>
-  <ul class="flex items-center gap-5" aria-label="Social profiles">
+  <ul class="flex items-center" aria-label="Social profiles">
     <li>
       <a href="https://github.com/Lelluz" target="_blank" rel="noreferrer" aria-label="GitHub">
         <svg viewBox="0 0 16 16" class="size-6" fill="currentColor" aria-hidden="true">
@@ -38,16 +38,34 @@
 </template>
 
 <style scoped>
+ul {
+  margin-left: -0.5rem;
+  gap: clamp(0rem, 0.7vw, 0.5rem);
+}
+
 a {
   display: grid;
   place-items: center;
+  min-width: 2.5rem;
   min-height: 2.75rem;
-  color: #d3cbd3;
-  transition: color 180ms;
+  color: #e7dee3;
+  transition:
+    color 220ms,
+    transform 350ms var(--ease);
 }
 
 a:hover,
 a:focus-visible {
-  color: var(--color-rose-300);
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+@media (width < 24rem) {
+  a {
+    min-width: 2.2rem;
+  }
+  svg {
+    width: 1.3rem;
+  }
 }
 </style>

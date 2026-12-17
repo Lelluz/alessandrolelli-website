@@ -11,7 +11,7 @@
       "url": "https://memooria.org/",
       "company": "Memooria",
       "jobTitle": "Frontend Developer",
-      "description": "",
+      "description": "I work as a frontend developer on Coosmo, Memooria’s digital asset management (DAM) platform, and contribute to other cultural heritage projects. I’ve also worked on projects involving the storage and transfer of large volumes of data.",
       "projects": [
         {
           "title": "Coosmo DAM",
@@ -30,7 +30,12 @@
           "url": "https://flipbook-viewer.memooria.org/?item=1d00fde8-d176-4d50-b174-636ece0d25c0"
         }
       ],
-      "technologies": []
+      "technologies": [
+        "Vue",
+        "Cypress",
+        "Node",
+        "Java Spring"
+      ]
     },
     {
       "id": 2,

@@ -32,9 +32,11 @@
       ],
       "technologies": [
         "Vue",
+        "React",
         "Cypress",
         "Node",
-        "Java Spring"
+        "Java Spring",
+        "Figma"
       ]
     },
     {

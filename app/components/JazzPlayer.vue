@@ -1,28 +1,22 @@
 <script setup lang="ts">
 const playing = defineModel<boolean>({ required: true });
 const track = useTemplateRef('track');
-const { presets, original, selected, active, state, live, message, volume, select, step, onPlaying, onPause, onSeeked, waitForAudio, unavailable } =
-  useJukebox(track);
-const status = computed(
-  () =>
-    ({
-      ready: 'Ready',
-      tuning: 'Tuning in',
-      playing: live.value ? 'On air' : 'Now playing',
-      paused: live.value ? 'Stopped' : 'Paused',
-      error: 'Unavailable',
-    })[state.value]
-);
+const stations = useTemplateRef('stations');
+const { presets, selected, active, state, message, volume, select, step, onPlaying, onPause, waitForAudio, unavailable } = useJukebox(track);
+const status = { ready: 'Ready', tuning: 'Tuning in', playing: 'On air', stopped: 'Stopped', error: 'Unavailable' };
 
 const action = computed(() => {
   if (!active.value) return 'Play';
   if (state.value === 'tuning') return 'Cancel';
-  return live.value ? 'Stop' : 'Pause';
+  return 'Stop';
 });
-const icon = computed(() => {
-  if (!active.value) return 'M12.5 9.8v12.4L23 16z';
-  return action.value === 'Pause' ? 'M11 10h3.5v12H11zm6.5 0H21v12h-3.5z' : 'M10.5 10.5h11v11h-11z';
-});
+const icon = computed(() => (active.value ? 'M10.5 10.5h11v11h-11z' : 'M12.5 9.8v12.4L23 16z'));
+
+function revealStation() {
+  stations.value?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+}
+
+watch(selected, revealStation, { flush: 'post' });
 watch(state, (value) => {
   playing.value = value === 'playing';
 });
@@ -30,16 +24,7 @@ watch(state, (value) => {
 
 <template>
   <div class="player">
-    <audio
-      ref="track"
-      preload="none"
-      @playing="onPlaying"
-      @pause="onPause"
-      @seeked="onSeeked"
-      @error="unavailable"
-      @ended="unavailable"
-      @waiting="waitForAudio"
-    />
+    <audio ref="track" preload="none" @playing="onPlaying" @pause="onPause" @error="unavailable" @ended="unavailable" @waiting="active && waitForAudio()" />
     <button type="button" class="quick-play" :aria-label="`${action} jazz`" :title="`${action} ${selected.name}`" @click="select(selected)">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="16" cy="16" r="15" fill="currentColor" />
@@ -61,7 +46,7 @@ watch(state, (value) => {
       </svg>
     </button>
 
-    <div id="jukebox" popover="auto" role="region" aria-label="Jazz jukebox" :data-state="state">
+    <div id="jukebox" popover="auto" role="region" aria-label="Jazz jukebox" :data-state="state" @toggle="revealStation">
       <button type="button" class="close" popovertarget="jukebox" popovertargetaction="hide" aria-label="Close jukebox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="m6 6 12 12M6 18 18 6" />
@@ -98,7 +83,9 @@ watch(state, (value) => {
           </g>
         </svg>
         <div class="display" role="status" aria-atomic="true">
-          <p class="status">{{ status }}</p>
+          <p class="status">
+            {{ status[state] }} <span>{{ presets.indexOf(selected) + 1 }} / {{ presets.length }}</span>
+          </p>
           <div :key="selected.code" class="title">
             <p>{{ selected.name }}</p>
             <span>{{ selected.source }}</span>
@@ -106,7 +93,7 @@ watch(state, (value) => {
         </div>
       </div>
 
-      <div class="presets" role="group" aria-label="Radio stations and local track">
+      <div ref="stations" class="presets" role="group" aria-label="Radio stations">
         <button
           v-for="preset in presets"
           :key="preset.code"
@@ -119,14 +106,9 @@ watch(state, (value) => {
           <span class="code">{{ preset.code }}</span>
           <span>{{ preset.name }}</span>
           <span v-if="preset === selected && active" class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <svg v-else-if="preset !== original" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true">
+          <svg v-else viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="2" fill="currentColor" />
             <path d="M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14" />
-          </svg>
-          <svg v-else viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="12" r="2" />
-            <path d="M6 12a6 6 0 0 1 6-6m0 12a6 6 0 0 0 6-6" />
           </svg>
         </button>
       </div>
@@ -259,6 +241,8 @@ button svg,
 }
 
 #jukebox:popover-open {
+  display: flex;
+  flex-direction: column;
   animation: open-deck 360ms var(--ease);
 }
 
@@ -278,6 +262,7 @@ button svg,
 }
 
 .deck {
+  flex-shrink: 0;
   gap: 0.95rem;
   margin-bottom: 0.85rem;
 }
@@ -314,6 +299,12 @@ button svg,
   gap: 0.4rem;
   color: var(--accent);
 }
+.status span {
+  margin-left: 0.25rem;
+  color: var(--muted);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
 .status::before {
   content: '';
   width: 0.5rem;
@@ -343,13 +334,18 @@ button svg,
 }
 
 .presets {
+  --row-height: 2.75rem;
+  min-height: calc(var(--row-height) + 2px);
+  max-height: calc(5 * var(--row-height) + 2px);
   border: 1px solid;
   border-radius: 0.4rem;
-  overflow: hidden;
+  overflow-y: scroll;
+  overscroll-behavior: contain;
 }
 
 .preset {
   width: 100%;
+  min-height: var(--row-height);
   justify-content: flex-start;
   gap: 0.9rem;
   padding-inline: 0.95rem;
@@ -413,6 +409,7 @@ button svg,
 }
 
 .controls {
+  flex-shrink: 0;
   margin-top: 0.6rem;
   justify-content: space-between;
 }
@@ -546,8 +543,17 @@ button svg,
   .quick-play svg {
     width: 1.75rem;
   }
+  .opener {
+    padding-left: 0;
+  }
   .wave {
     width: 1.55rem;
+  }
+}
+@media (width < 24rem), (height < 32rem) {
+  .preset {
+    padding-inline: 0.7rem;
+    gap: 0.6rem;
   }
 }
 @media (width >= 35rem) and (height < 32rem) {
@@ -562,11 +568,8 @@ button svg,
     border-radius: 1rem;
   }
   .presets {
+    --row-height: 2.35rem;
     grid-area: presets;
-  }
-  .preset {
-    min-height: 2.35rem;
-    padding-inline: 0.7rem;
   }
   .deck {
     grid-area: deck;

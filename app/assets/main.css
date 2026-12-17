@@ -67,7 +67,8 @@
   @media (pointer: fine) and (forced-colors: none) {
     @supports not selector(::-webkit-scrollbar) {
       html,
-      [popover] {
+      [popover],
+      .presets {
         scrollbar-width: thin;
         scrollbar-color: var(--scroll-thumb) transparent;
       }
@@ -645,6 +646,7 @@ footer a:hover {
   }
   .signature .record {
     display: block;
+    width: clamp(1.75rem, 8.75vw, 2rem);
   }
 }
 

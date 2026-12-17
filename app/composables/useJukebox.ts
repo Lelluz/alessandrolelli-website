@@ -1,50 +1,45 @@
-const original = { code: 'B1', name: 'After Hours', source: 'Original instrumental', url: './after-hours.mp3' };
-
 const presets = [
   { code: 'A1', name: 'Radio Swiss Jazz', source: 'Jazz & swing', url: 'https://stream.srg-ssr.ch/srgssr/rsj/mp3/128' },
   { code: 'A2', name: 'Swing', source: 'Crooner Radio', url: 'https://direct.croonerradio.fr/croonerradio-swing-midfi.mp3' },
   { code: 'A3', name: 'Frank Sinatra', source: 'Crooner Radio', url: 'https://direct.croonerradio.fr/croonerradio-franksinatra-midfi.mp3' },
   { code: 'A4', name: 'Dean Martin', source: 'Crooner Radio', url: 'https://direct.croonerradio.fr/croonerradio-deanmartin-midfi.mp3' },
-  original,
-];
+  { code: 'B1', name: 'Italiano', source: 'Crooner Radio', url: 'https://direct.croonerradio.fr/croonerradio-italiano-midfi.mp3' },
+  { code: 'B2', name: 'Michael Bublé', source: 'Crooner Radio', url: 'https://direct.croonerradio.fr/croonerradio-michaelbuble-midfi.mp3' },
+  { code: 'B3', name: 'Lounge', source: 'Crooner Radio', url: 'https://direct.croonerradio.fr/croonerradio-lounge-midfi.mp3' },
+  { code: 'B4', name: 'Movies', source: 'Crooner Radio', url: 'https://direct.croonerradio.fr/croonerradio-movies-midfi.mp3' },
+] as const;
+
+type Station = (typeof presets)[number];
 
 export function useJukebox(track: Readonly<Ref<HTMLAudioElement | null>>) {
-  const selected = shallowRef(original);
-  const state = ref<'ready' | 'tuning' | 'playing' | 'paused' | 'error'>('ready');
+  const selected = shallowRef<Station>(presets[0]);
+  const state = ref<'ready' | 'tuning' | 'playing' | 'stopped' | 'error'>('ready');
   const message = ref('');
-  const live = computed(() => selected.value !== original);
   const active = computed(() => state.value === 'playing' || state.value === 'tuning');
   const volume = ref(0.7);
   let timeout: ReturnType<typeof setTimeout>;
   let request = 0;
 
-  // Release the live connection on stop. Keep the local track's playback position.
   function stop() {
     request++;
     clearTimeout(timeout);
     const audio = track.value;
-    state.value = 'paused';
-    if (!audio) return;
+    state.value = 'stopped';
+    if (!audio?.hasAttribute('src')) return;
     audio.pause();
-    if (live.value || audio.error) {
-      audio.removeAttribute('src');
-      audio.load();
-    }
+    audio.removeAttribute('src');
+    audio.load();
   }
 
   function unavailable() {
     if (!active.value) return;
-    if (live.value) {
-      void play(original, `${selected.value.name} is unavailable. Switched to After Hours.`);
-    } else {
-      stop();
-      state.value = 'error';
-      message.value = 'Couldn’t load the track. Press play to retry.';
-    }
+    stop();
+    state.value = 'error';
+    message.value = `${selected.value.name} is unavailable. Try again or choose another station.`;
   }
 
   function waitForAudio() {
-    if (!active.value) return;
+    if (state.value === 'tuning') return;
     state.value = 'tuning';
     clearTimeout(timeout);
     timeout = setTimeout(unavailable, 10000);
@@ -56,17 +51,15 @@ export function useJukebox(track: Readonly<Ref<HTMLAudioElement | null>>) {
     state.value = 'playing';
   }
 
-  async function play(preset: typeof original, notice = '') {
+  async function play(preset: Station) {
     const audio = track.value;
     if (!audio) return;
     stop();
     const id = request;
     selected.value = preset;
-    message.value = notice;
-    audio.loop = !live.value;
-    if (audio.getAttribute('src') !== preset.url) audio.src = preset.url;
+    message.value = '';
+    audio.src = preset.url;
     audio.volume = volume.value;
-    state.value = 'tuning';
     waitForAudio();
     try {
       await audio.play();
@@ -82,10 +75,9 @@ export function useJukebox(track: Readonly<Ref<HTMLAudioElement | null>>) {
     }
   }
 
-  function select(preset: typeof original) {
+  function select(preset: Station) {
     if (preset === selected.value && active.value) {
       stop();
-      message.value = '';
     } else {
       void play(preset);
     }
@@ -98,15 +90,7 @@ export function useJukebox(track: Readonly<Ref<HTMLAudioElement | null>>) {
 
   function onPause() {
     const audio = track.value;
-    if (!audio?.paused || !active.value || audio.error || audio.ended) return;
-    // Some WebKit builds pause at zero while seeking back to the start of a loop.
-    if (audio.loop && audio.currentTime === 0 && audio.played.length && audio.played.end(audio.played.length - 1) >= audio.duration) return;
-    stop();
-  }
-
-  function onSeeked() {
-    const audio = track.value;
-    if (active.value && audio?.loop && audio.paused && audio.currentTime === 0) void play(original);
+    if (active.value && audio?.paused && !audio.error && !audio.ended) stop();
   }
 
   watch(volume, (value) => {
@@ -121,5 +105,5 @@ export function useJukebox(track: Readonly<Ref<HTMLAudioElement | null>>) {
   });
   onBeforeUnmount(stop);
 
-  return { presets, original, selected, active, state, live, message, volume, select, step, onPlaying, onPause, onSeeked, waitForAudio, unavailable };
+  return { presets, selected, active, state, message, volume, select, step, onPlaying, onPause, waitForAudio, unavailable };
 }

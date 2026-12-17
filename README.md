@@ -50,9 +50,9 @@ Open [localhost:3000](http://localhost:3000). No environment variables are requi
 
 ## Listen to the jukebox
 
-Press **Play** to hear [After Hours](public/after-hours.mp3), a 48-second original instrumental loop. Open **Jukebox** to tune in to Radio Swiss Jazz or one of three Crooner Radio channels (Swing, Frank Sinatra and Dean Martin). Closing the panel keeps the music playing.
+Press **Play** to tune in to [Radio Swiss Jazz](https://www.radioswissjazz.ch/en/reception/internet) or the last station you chose on this page. Open **Jukebox** to browse the eight live stations, including seven [Crooner Radio channels](https://www.croonerradio.fr/ecouter-crooner-radio-sur-internet/) (Swing, Frank Sinatra, Dean Martin, Italiano, Michael Bublé, Lounge and Movies). The list scrolls independently and shows up to five stations at a time.
 
-The browser connects directly to a station only when you choose it. A single HTML audio element handles playback without an iframe. Stopping a live station disconnects the stream. If a station fails or takes over ten seconds to start, the player switches to After Hours and displays a short notice.
+Playback starts only on request. A single HTML audio element connects directly to the chosen station without an iframe. Closing the panel keeps the music playing. **Stop** disconnects the stream. If a station fails or takes over ten seconds to start, the player lets you retry or choose another station.
 
 ## Deploy to GitHub Pages
 

@@ -1,9 +1,10 @@
 {
   "name": "Alessandro Lelli",
   "jobTitle": "Frontend developer",
-  "intro": "I build interfaces for the web. I also love jazz singing, landscape photography, cinema and hiking.",
-  "bio": "I started building websites in high school. I loved experimenting with layouts, colours and animations to see how they changed the way a page felt.",
-  "bio2": "Since then, I’ve worked on luxury e-commerce sites, built Chrome extensions for my teammates and designed Photoshop plugins that bring together two of my favourite things: code and landscape photography.",
+  "intro": "I build interfaces for the web. Hand me a microphone and I’ll sing you a jazz standard.",
+  "bio": "I started building websites in high school. What got me hooked was how much a page could change just by moving a line of type or slowing down an animation.",
+  "bio2": "Since then, I’ve built online stores for luxury brands, Chrome extensions for my teammates and Photoshop plugins for landscape photographers like me.",
+  "bio3": "When I’m away from the keyboard, I like hiking, going to the cinema and singing jazz. The singing found its way back into my code with VocalSheet, an app for rehearsals and live sets.",
   "experiences": [
     {
       "id": 1,

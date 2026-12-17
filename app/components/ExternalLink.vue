@@ -15,12 +15,12 @@ svg {
   display: inline-block;
   vertical-align: -0.05em;
   width: 0.85em;
-  color: var(--color-rose-300);
+  color: var(--accent);
   transition: transform 180ms;
 }
 
 a:is(:hover, :focus-visible) {
-  color: var(--color-rose-300);
+  color: var(--accent);
 }
 
 a:is(:hover, :focus-visible) svg {

@@ -477,6 +477,16 @@
   resolved "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz#645bd03c4122c3aec900498e842283d3bd9c45de"
   integrity sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==
 
+"@fontsource/ibm-plex-mono@^5.3.2":
+  version "5.3.2"
+  resolved "https://registry.npmjs.org/@fontsource/ibm-plex-mono/-/ibm-plex-mono-5.3.2.tgz#8558644f03f9a37bde990c45bf61f73097e22747"
+  integrity sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==
+
+"@fontsource/yellowtail@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.npmjs.org/@fontsource/yellowtail/-/yellowtail-5.3.1.tgz#1525d87bb40d5bfe2885525c16c55b4a4a234b25"
+  integrity sha512-r2yZo8tmcHyoIwiOksMXhJcIxfWDVAq6JdRun2zlU/2dmd4wcr62m8MtCgoT5pp8tbu9LNfipG1rPy/n8V1e4w==
+
 "@isaacs/nonrecursive-glob-match@^1.1.0":
   version "1.1.0"
   resolved "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz#b1d69b8938aab4c292f7fde628c47dc1dbd737ef"

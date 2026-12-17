@@ -39,8 +39,7 @@
 
 <style scoped>
 ul {
-  margin-left: -0.5rem;
-  gap: clamp(0rem, 0.7vw, 0.5rem);
+  gap: clamp(0rem, 0.45vw, 0.5rem);
 }
 
 a {
@@ -48,7 +47,7 @@ a {
   place-items: center;
   min-width: 2.5rem;
   min-height: 2.75rem;
-  color: #e7dee3;
+  color: var(--ink);
   transition:
     color 220ms,
     transform 350ms var(--ease);
@@ -60,9 +59,9 @@ a:focus-visible {
   transform: translateY(-3px);
 }
 
-@media (width < 24rem) {
+@media (width < 26rem) {
   a {
-    min-width: 2.2rem;
+    min-width: clamp(1.95rem, 9.5vw, 2.4rem);
   }
   svg {
     width: 1.3rem;

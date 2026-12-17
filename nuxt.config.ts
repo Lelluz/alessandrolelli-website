@@ -8,12 +8,12 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      meta: [{ name: 'theme-color', content: '#060507' }],
+      meta: [{ name: 'theme-color', content: '#f7f1e4' }],
       link: [
         { rel: 'icon', href: './favicon.ico' },
         { rel: 'icon', type: 'image/svg+xml', href: './favicon.svg' },
         { rel: 'apple-touch-icon', href: './apple-touch-icon.png' },
-        { rel: 'mask-icon', href: './safari-pinned-tab.svg', color: '#fb8196' },
+        { rel: 'mask-icon', href: './safari-pinned-tab.svg', color: '#b63e21' },
       ],
       ...(gtmId &&
         /^GTM-[A-Z0-9]+$/.test(gtmId) && {

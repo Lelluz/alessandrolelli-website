@@ -10,7 +10,7 @@ Personal portfolio · Frontend development, work experience and selected project
 ![Nuxt 4](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)
 
-[![Portfolio preview showing the profile, alpine illustration and work timeline](docs/portfolio.jpg)](https://lelluz.github.io/alessandrolelli-website/)
+[![Alessandro Lelli’s portfolio with a jazz cat working at a laptop](docs/portfolio.jpg)](https://lelluz.github.io/alessandrolelli-website/)
 
 </div>
 
@@ -42,7 +42,8 @@ Open [localhost:3000](http://localhost:3000). No environment variables are requi
 | --- | --- |
 | Bio, work history and projects | [`app/assets/data.json`](app/assets/data.json) |
 | Project thumbnails | Add a WebP to [`public/images/`](public/images/) and set the matching `imageName` |
-| Mountain scene and constellations | [`AlpineDusk.vue`](app/components/AlpineDusk.vue) and the `dolomites*` images in [`public/images/`](public/images/) |
+| Illustration and animated details | [`JazzCat.vue`](app/components/JazzCat.vue) and [`jazz-cat.webp`](app/assets/jazz-cat.webp) |
+| Optional music | [`JazzPlayer.vue`](app/components/JazzPlayer.vue) plays [After Hours](public/after-hours.mp3), a 48-second original instrumental loop. The CSS variable `--beat` sets the animation tempo to 80 BPM. |
 | Résumés | Replace [`resume_en.pdf`](public/resume_en.pdf) or [`resume_it.pdf`](public/resume_it.pdf) |
 | Social profiles | [`SocialLinks.vue`](app/components/SocialLinks.vue) |
 | Layout and styles | [`app.vue`](app/app.vue) and [`main.css`](app/assets/main.css) |
@@ -69,4 +70,4 @@ Two scoped Yarn resolutions keep `minimatch` and `tar` up to date in the build t
 
 ---
 
-Design inspired by [Brittany Chiang](https://brittanychiang.com/). [Inter](https://rsms.me/inter/) is served locally via [Fontsource](https://fontsource.org/).
+All fonts are served locally. Inter, IBM Plex Mono and Yellowtail come from [Fontsource](https://fontsource.org/). The [Fraunces files](app/assets/fonts/) are static instances of Fontsource’s Latin variable fonts (v5.3.2), generated with FontTools at optical size 86 and weights 580 (upright) and 540 (italic). The original portfolio layout was inspired by [Brittany Chiang](https://brittanychiang.com/).
